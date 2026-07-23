@@ -1,0 +1,219 @@
+<template>
+
+    <lightning-card title="Customer Application Review" icon-name="standard:person_account">
+
+        <div class="page">
+
+            <!-- Customer Information -->
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item size="12">
+                    <h2 class="section-heading">Customer Information</h2>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="First Name"
+                        value={customer.First_Name__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Last Name"
+                        value={customer.Last_Name__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Email"
+                        value={customer.Email__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Mobile"
+                        value={customer.Mobile_Phone__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Date of Birth"
+                        value={customer.Date_of_Birth__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Gender"
+                        value={customer.Gender__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="SSN Number"
+                        value={customer.SSN_Number__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Occupation"
+                        value={customer.Occupation__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Insurance Information -->
+
+            <lightning-layout multiple-rows class="section">
+
+                <lightning-layout-item size="12">
+                    <h2 class="section-heading">Insurance Information</h2>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Insurance Type"
+                        value={customer.Insurance_Type__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Requested Coverage"
+                        value={customer.Requested_Coverage_Amount__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Policy Term"
+                        value={customer.Policy_Term__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Preferred Start Date"
+                        value={customer.Preferred_Start_Date__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Beneficiary Name"
+                        value={customer.Beneficiary_Name__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        label="Beneficiary Relationship"
+                        value={customer.Beneficiary_Relationship__c}
+                        disabled>
+                    </lightning-input>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Advisor Decision -->
+
+            <lightning-layout multiple-rows class="section">
+
+                <lightning-layout-item size="12">
+                    <h2 class="section-heading">Advisor Decision</h2>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="number"
+                        label="Approved Coverage"
+                        value={approvedCoverage}
+                        onchange={handleCoverage}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="number"
+                        label="Premium Amount"
+                        value={premiumAmount}
+                        onchange={handlePremium}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="date"
+                        label="Policy Effective Date"
+                        value={effectiveDate}
+                        onchange={handleEffectiveDate}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="6">
+                    <lightning-input
+                        type="date"
+                        label="Policy Expiration Date"
+                        value={expirationDate}
+                        onchange={handleExpirationDate}>
+                    </lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12">
+                    <lightning-textarea
+                        label="Underwriting Notes"
+                        value={underwritingNotes}
+                        onchange={handleNotes}>
+                    </lightning-textarea>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Action Buttons -->
+
+            <div class="button-section">
+
+                <div class="button-section">
+
+    <lightning-button
+        label="Approve"
+        variant="success"
+        onclick={approveCustomer}>
+    </lightning-button>
+
+    <lightning-button
+        label="Reject"
+        variant="destructive"
+        onclick={rejectCustomer}>
+    </lightning-button>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

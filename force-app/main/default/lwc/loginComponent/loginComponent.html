@@ -1,0 +1,123 @@
+<template>
+    <section class="login-section">
+
+        <!-- Custom Toast -->
+        <template if:true={showMessage}>
+            <div class={messageClass} role="alert">
+                <div class="toast-content">
+                    <span>{message}</span>
+                    <button class="close-btn" onclick={closeMessage} title="Close">
+                        &times;
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <div class="login-card">
+
+            <div class="login-brand">
+                <div class="brand-mark">
+                    <span>IQ</span>
+                </div>
+
+                <p class="eyebrow">Advisor Access</p>
+                <h1>Global IQ Insurance Portal</h1>
+                <p class="brand-text">
+                    Secure login for financial advisors to manage clients,
+                    policies, portfolios, and service requests.
+                </p>
+
+            </div>
+
+            <div class="login-form">
+
+                <!-- LOGIN SCREEN -->
+                <template if:false={showOtpScreen}>
+                    <div class="form-heading">
+                        <p class="eyebrow dark">Welcome Back</p>
+                        <h2>Advisor Login</h2>
+                        <p>Sign in with your registered email and password.</p>
+                    </div>
+
+                    <lightning-input
+                        type="email"
+                        name="email"
+                        label="Email Address"
+                        placeholder="Enter your email"
+                        value={email}
+                        onchange={handleChange}>
+                    </lightning-input>
+
+                    <lightning-input
+                        class="slds-m-top_medium"
+                        type="password"
+                        name="password"
+                        label="Password"
+                        placeholder="Enter your password"
+                        value={password}
+                        onchange={handleChange}>
+                    </lightning-input>
+
+                    <div class="button-section">
+                        <lightning-button
+                            variant="brand"
+                            label="Login"
+                            onclick={handleLogin}
+                            disabled={isLoading}>
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="neutral"
+                            label="Register"
+                            onclick={handleRegister}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <!-- OTP SCREEN -->
+                <template if:true={showOtpScreen}>
+                    <div class="form-heading">
+                        <p class="eyebrow dark">Verification</p>
+                        <h2>OTP Verification</h2>
+                        <p>Enter the OTP sent to your WhatsApp or SMS.</p>
+                    </div>
+
+                    <lightning-input
+                        type="text"
+                        name="otp"
+                        label="One-Time Password"
+                        placeholder="Enter OTP"
+                        value={otp}
+                        onchange={handleOtpChange}>
+                    </lightning-input>
+
+                    <div class="button-section">
+                        <lightning-button
+                            variant="brand"
+                            label="Verify OTP"
+                            onclick={handleVerifyOtp}
+                            disabled={isLoading}>
+                        </lightning-button>
+                    </div>
+
+                    <div class="resend-link">
+                        <a href="javascript:void(0);" onclick={handleResendOtp}>
+                            Resend OTP
+                        </a>
+                    </div>
+                </template>
+
+                <!-- Spinner -->
+                <template if:true={isLoading}>
+                    <div class="loader">
+                        <lightning-spinner
+                            alternative-text="Loading"
+                            size="medium">
+                        </lightning-spinner>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </section>
+</template>

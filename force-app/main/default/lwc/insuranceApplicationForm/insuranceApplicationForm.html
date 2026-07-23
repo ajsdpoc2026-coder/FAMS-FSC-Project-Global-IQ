@@ -1,0 +1,226 @@
+<template>
+    <div class="container">
+
+        <!-- Custom Toast (replaces ShowToastEvent for LWR support) -->
+        <template if:true={isToastVisible}>
+            <div class={toastClass} role="alert">
+                <lightning-icon
+                    icon-name={toastIcon}
+                    size="small"
+                    variant="inverse"
+                    class="toast-icon">
+                </lightning-icon>
+
+                <div class="toast-body">
+                    <p class="toast-title">{toastTitle}</p>
+                    <p class="toast-message">{toastMessage}</p>
+                </div>
+
+                <button class="toast-close" onclick={closeToast} title="Close">
+                    &times;
+                </button>
+            </div>
+        </template>
+
+        <lightning-card title="Insurance Application Form" icon-name="standard:account">
+
+            <div class="slds-p-around_large">
+
+                <!-- Personal Information -->
+                <div class="section">
+                    <h2 class="section-title">Personal Information</h2>
+
+                    <div class="grid">
+
+                        <lightning-input
+                            label="First Name"
+                            data-field="FirstName"
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+
+                        <lightning-input
+                            label="Last Name"
+                            data-field="LastName"
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+
+                        <lightning-input
+                            type="email"
+                            label="Email"
+                            data-field="Email"
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+
+                        <lightning-input
+                            type="tel"
+                            label="Mobile Phone"
+                            data-field="MobilePhone"
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+
+                        <lightning-input
+                            type="date"
+                            label="BirthDate"
+                            data-field="BirthDate"
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+
+                        <lightning-combobox
+                            name="gender"
+                            label="Gender"
+                            data-field="Gender"
+                            value={applicant.Gender}
+                            placeholder="Select Gender"
+                            options={genderOptions}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+
+                        <lightning-input
+                            label="Street"
+                            data-field="MailingStreet"
+                            onchange={handleChange}
+                            class="full-width">
+                        </lightning-input>
+
+                        <lightning-input
+                            label="City"
+                            data-field="MailingCity"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                        <lightning-input
+                            label="State"
+                            data-field="MailingState"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                        <lightning-input
+                            label="Postal Code"
+                            data-field="MailingPostalCode"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                        <lightning-input
+                            label="Country"
+                            data-field="MailingCountry"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                    </div>
+                </div>
+
+                <!-- Government Information -->
+                <div class="section">
+                    <h2 class="section-title">Government Information</h2>
+
+                    <div class="grid">
+
+                        <lightning-combobox
+                            label="Government ID Type"
+                            data-field="Government_ID_Type__c"
+                            value={applicant.Government_ID_Type__c}
+                            options={governmentOptions}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+
+                        <lightning-input
+                            label="Government ID Number"
+                            data-field="Government_ID_Number__c"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                    </div>
+                </div>
+
+                <!-- Employment Information -->
+                <div class="section">
+                    <h2 class="section-title">Employment Information</h2>
+
+                    <div class="grid">
+
+                        <lightning-input
+                            label="Occupation"
+                            data-field="Occupation__c"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                        <lightning-input
+                            type="number"
+                            label="Annual Income"
+                            data-field="Annual_Income__c"
+                            onchange={handleChange}>
+                        </lightning-input>
+
+                    </div>
+                </div>
+
+                <!-- Insurance Information -->
+                <div class="section">
+                    <h2 class="section-title">Insurance Information</h2>
+
+                    <div class="grid">
+
+                        <lightning-combobox
+                            label="Smoker"
+                            data-field="Smoker__c"
+                            value={applicant.Smoker__c}
+                            options={yesNo}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+
+                        <lightning-combobox
+                            label="Existing Insurance"
+                            data-field="Existing_Insurance__c"
+                            value={applicant.Existing_Insurance__c}
+                            options={yesNo}
+                            onchange={handleChange}>
+                        </lightning-combobox>
+
+                    </div>
+                </div>
+
+                <!-- Application Details -->
+                <div class="section">
+                    <h2 class="section-title">Application Details</h2>
+
+                    <div class="grid">
+
+                        <lightning-combobox
+                            label="Insurance Type"
+                            data-field="Insurance_Type__c"
+                            value={application.Insurance_Type__c}
+                            options={insuranceOptions}
+                            onchange={handleApplicationChange}
+                            required>
+                        </lightning-combobox>
+
+                        <lightning-combobox
+                            label="Financial Advisor"
+                            value={selectedAdvisorId}
+                            options={advisorOptions}
+                            placeholder="Select Financial Advisor"
+                            onchange={handleAdvisor}
+                            required>
+                        </lightning-combobox>
+
+                    </div>
+                </div>
+
+                <div class="button-section">
+                    <lightning-button
+                        variant="brand"
+                        label="Submit Application"
+                        onclick={submit}>
+                    </lightning-button>
+                </div>
+
+            </div>
+
+        </lightning-card>
+    </div>
+</template>

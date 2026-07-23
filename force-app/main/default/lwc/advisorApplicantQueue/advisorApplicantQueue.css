@@ -1,0 +1,50 @@
+.dashboard-container {
+    background: #f4f6f9;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.slds-card {
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #0176d3;
+    color: white;
+}
+
+th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f9fb;
+}
+
+tbody tr:hover {
+    background: #eef4ff;
+}
+
+lightning-button {
+    --slds-c-button-brand-color-background: #0176d3;
+    --slds-c-button-brand-color-border: #0176d3;
+}
+
+.empty-message {
+    padding: 40px;
+    text-align: center;
+    font-size: 18px;
+    color: #706e6b;
+}

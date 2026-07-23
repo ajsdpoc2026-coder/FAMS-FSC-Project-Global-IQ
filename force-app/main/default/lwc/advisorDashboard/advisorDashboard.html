@@ -1,0 +1,105 @@
+<template>
+    <lightning-card title="Application Tracker" icon-name="standard:contact">
+
+        <template if:true={advisor}>
+
+            <!-- Welcome -->
+            <div class="welcome">
+                <h2>
+                    Welcome,
+                    {advisor.First_Name__c}
+                    {advisor.Last_Name__c}
+                </h2>
+            </div>
+
+            <!-- Application Details -->
+            <div class="section">
+
+                <div class="row">
+                    <div class="label">Reference Number</div>
+                    <div class="value">{advisor.Name}</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Application Number</div>
+                    <div class="value">{advisor.Application_Number__c}</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Submission Date</div>
+                    <div class="value">{advisor.Submission_Date__c}</div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Application Status</div>
+                    <div class="value status">
+                        {advisor.Application_Status__c}
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Verification Details -->
+            <div class="section">
+
+                <h3>Verification Status</h3>
+
+                <div class="row">
+                    <div class="label">Document Verification</div>
+                    <div class="value">
+                        {advisor.Document_Verification_Status__c}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="label">License Verification</div>
+                    <div class="value">
+                        {advisor.License_Verification_Status__c}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="label">Background Verification</div>
+                    <div class="value">
+                        {advisor.Background_Verification_Status__c}
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Remarks -->
+            <template if:true={advisor.Remarks__c}>
+                <div class="section">
+                    <h3>Remarks</h3>
+
+                    <div class="remarks">
+                        {advisor.Remarks__c}
+                    </div>
+                </div>
+            </template>
+
+            <!-- Rejection Reason -->
+            <template if:true={advisor.Rejection_Reason__c}>
+                <div class="section reject">
+
+                    <h3>Rejection Reason</h3>
+
+                    <div class="remarks">
+                        {advisor.Rejection_Reason__c}
+                    </div>
+
+                </div>
+            </template>
+
+        </template>
+
+        <template if:false={advisor}>
+
+            <div class="noData">
+                No application found.
+            </div>
+
+        </template>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,45 @@
+.page {
+    padding: 20px;
+    background: #f4f6f9;
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0176d3;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #0176d3;
+    padding-bottom: 6px;
+}
+
+lightning-layout-item {
+    padding: 8px;
+}
+
+.button-section {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.slds-card {
+    border-radius: 10px;
+}
+
+lightning-input,
+lightning-textarea {
+    width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+
+    .button-section {
+        flex-direction: column;
+    }
+
+}

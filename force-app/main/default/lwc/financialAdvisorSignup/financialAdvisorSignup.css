@@ -1,0 +1,156 @@
+.signup-page {
+    min-height: 100vh;
+    background: #eaf1f7;
+    padding: 24px 40px;
+}
+
+.auth-shell {
+    max-width: 1056px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(15, 45, 75, 0.14);
+}
+
+.brand-panel {
+    background: #164c78;
+    color: #ffffff;
+    padding: 58px 54px;
+}
+
+.logo-circle {
+    width: 72px;
+    height: 72px;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 36px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin: 0 0 14px;
+}
+
+.eyebrow.dark {
+    color: #3a526d;
+}
+
+.brand-panel h1 {
+    font-size: 34px;
+    line-height: 1.22;
+    font-weight: 800;
+    margin: 0 0 22px;
+}
+
+.brand-copy {
+    max-width: 370px;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.form-panel {
+    padding: 56px 60px;
+    color: #001f3f;
+}
+
+.form-panel h2 {
+    font-size: 31px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: #002b4f;
+}
+
+.helper-text {
+    color: #30445c;
+    font-size: 15px;
+    margin: 0 0 34px;
+}
+
+.sectionHeading {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #002b4f;
+    border-bottom: 1px solid #d8dde6;
+    padding-bottom: 8px;
+    margin: 28px 0 18px;
+}
+
+lightning-input,
+lightning-combobox {
+    margin-bottom: 16px;
+}
+
+.upload-row {
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.upload-label {
+    display: block;
+    color: #000000;
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+}
+
+.file-name {
+    margin-top: 8px;
+    color: #30445c;
+    font-size: 13px;
+}
+
+.terms-row {
+    margin-top: 20px;
+}
+
+.button-row {
+    margin-top: 26px;
+}
+
+lightning-button {
+    --slds-c-button-brand-color-background: #0b66f6;
+    --slds-c-button-brand-color-border: #0b66f6;
+    --slds-c-button-radius-border: 18px;
+    --slds-c-button-brand-text-color: #ffffff;
+    font-weight: 700;
+}
+
+@media screen and (max-width: 900px) {
+    .signup-page {
+        padding: 16px;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel,
+    .form-panel {
+        padding: 36px 28px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .slds-col {
+        width: 100% !important;
+    }
+
+    .brand-panel h1 {
+        font-size: 28px;
+    }
+
+    .form-panel h2 {
+        font-size: 26px;
+    }
+}

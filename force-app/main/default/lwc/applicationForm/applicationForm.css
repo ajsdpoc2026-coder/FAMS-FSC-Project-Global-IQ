@@ -1,0 +1,135 @@
+:host {
+    display: block;
+    --brand-primary: #0176d3;
+    --brand-primary-dark: #014486;
+    --brand-accent: #16325c;
+    --border-soft: #dddbda;
+    --surface: #ffffff;
+    --surface-muted: #fafaf9;
+}
+
+/* ================= Card Container ================= */
+
+lightning-card {
+    --slds-c-card-radius-border: 0.75rem;
+}
+
+/* ================= Section Blocks ================= */
+
+.section {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.75rem;
+    background-color: var(--surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.section:hover {
+    box-shadow: 0 4px 14px rgba(1, 68, 134, 0.08);
+}
+
+.section:last-of-type {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--brand-accent);
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.6rem;
+    padding-left: 0.75rem;
+    border-bottom: 2px solid var(--surface-muted);
+    position: relative;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    bottom: 0.85rem;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--brand-primary), var(--brand-primary-dark));
+}
+
+/* ================= Form Fields ================= */
+
+lightning-input,
+lightning-combobox,
+lightning-textarea {
+    margin-bottom: 0.9rem;
+    display: block;
+}
+
+lightning-input:hover,
+lightning-combobox:hover,
+lightning-textarea:hover {
+    --slds-c-input-color-border: var(--brand-primary);
+}
+
+lightning-input:focus-within,
+lightning-combobox:focus-within,
+lightning-textarea:focus-within {
+    --slds-c-input-shadow-focus: 0 0 0 2px rgba(1, 118, 211, 0.25);
+}
+
+/* Tighten default SLDS gutter spacing */
+
+.slds-grid.slds-wrap.slds-gutters {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+}
+
+/* ================= Buttons ================= */
+
+.slds-align_absolute-center {
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--surface-muted);
+    margin-top: 2rem !important;
+    padding-top: 1.5rem !important;
+}
+
+lightning-button[variant="brand"] {
+    --slds-c-button-brand-color-background: var(--brand-primary);
+    --slds-c-button-brand-color-background-hover: var(--brand-primary-dark);
+    --slds-c-button-brand-radius-border: 0.375rem;
+}
+
+lightning-button[variant="neutral"] {
+    --slds-c-button-radius-border: 0.375rem;
+}
+
+/* ================= Header Text ================= */
+
+h2.section-title {
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+}
+
+/* ================= Responsive ================= */
+
+@media (max-width: 480px) {
+    .section {
+        padding: 1rem;
+    }
+
+    .slds-align_absolute-center {
+        flex-direction: column;
+    }
+
+    .slds-align_absolute-center lightning-button {
+        width: 100%;
+    }
+
+    .slds-m-left_medium {
+        margin-left: 0 !important;
+        margin-top: 0.75rem;
+    }
+}

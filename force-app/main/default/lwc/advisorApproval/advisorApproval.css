@@ -1,0 +1,64 @@
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+ 
+.slds-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+ 
+.slds-table th,
+.slds-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px 8px;
+    white-space: nowrap;
+}
+ 
+lightning-button {
+    --slds-c-button-spacing-inline-start: .5rem;
+    --slds-c-button-spacing-inline-end: .5rem;
+}
+ 
+/* -----------------------------
+   View Record Modal
+------------------------------ */
+ 
+ 
+.sectionTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #16325c;
+    border-bottom: 2px solid #0176d3;
+    padding-bottom: 8px;
+    margin-top: 15px;
+    margin-bottom: 18px;
+}
+ 
+/* Read-only fields inside popup */
+ 
+.slds-modal lightning-input {
+    margin-bottom: 12px;
+}
+ 
+/* Footer alignment */
+ 
+.slds-modalfooter {
+    text-align: right;
+}
+ 
+/* Responsive */
+ 
+@media only screen and (max-width: 768px) {
+ 
+    .modalWidth {
+        width: 95% !important;
+    }
+ 
+    .slds-col {
+        width: 100% !important;
+    }
+ 
+}

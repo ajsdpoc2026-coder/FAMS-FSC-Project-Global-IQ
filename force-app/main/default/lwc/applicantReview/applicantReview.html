@@ -1,0 +1,390 @@
+<template>
+
+    <lightning-card title="Applicant Review" icon-name="standard:people">
+
+        <div class="page">
+
+            <!-- Applicant Details -->
+
+            <div class="sectionTitle">
+                Applicant Details
+            </div>
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="First Name"
+                        value={applicant.FirstName}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Last Name"
+                        value={applicant.LastName}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="email"
+                        label="Email"
+                        value={applicant.Email}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Phone"
+                        value={applicant.Phone}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Occupation"
+                        value={applicant.Occupation__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="number"
+                        label="Annual Income"
+                        value={applicant.Annual_Income__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Date of Birth"
+                        value={applicant.BirthDate}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Government ID"
+                        value={applicant.Government_ID_Number__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Smoker"
+                        value={applicant.Smoker__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Existing Insurance"
+                        value={applicant.Existing_Insurance__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+                        <!-- Application Details -->
+
+            <div class="sectionTitle">
+                Application Details
+            </div>
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Insurance Type"
+                        value={application.Insurance_Type__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="number"
+                        label="Requested Coverage"
+                        value={application.Requested_Coverage_Amount__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Policy Term"
+                        value={application.Policy_Term__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Beneficiary Name"
+                        value={application.Beneficiary_Name__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Beneficiary Relationship"
+                        value={application.Beneficiary_Relationship__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        label="Application Status"
+                        value={application.Application_Status__c}
+                        disabled>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+                        <!-- Advisor Decision -->
+
+            <div class="sectionTitle">
+                Advisor Decision
+            </div>
+
+            <lightning-layout multiple-rows>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="number"
+                        label="Approved Coverage"
+                        value={approvedCoverage}
+                        onchange={handleCoverage}>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="number"
+                        label="Premium"
+                        value={premium}
+                        onchange={handlePremium}>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="date"
+                        label="Policy Effective Date"
+                        value={effectiveDate}
+                        onchange={handleEffectiveDate}>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="date"
+                        label="Policy Expiry Date"
+                        value={expiryDate}
+                        onchange={handleExpiryDate}>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="number"
+                        label="Commission Percentage"
+                        value={commissionPercentage}
+                        onchange={handleCommissionPercentage}>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    medium-device-size="6"
+                    large-device-size="6"
+                    padding="around-small">
+
+                    <lightning-input
+                        type="number"
+                        label="Commission Amount"
+                        value={commissionAmount}
+                        onchange={handleCommissionAmount}>
+                    </lightning-input>
+
+                </lightning-layout-item>
+
+                <lightning-layout-item
+                    size="12"
+                    padding="around-small">
+
+                    <lightning-textarea
+                        label="Advisor Notes"
+                        value={advisorNotes}
+                        onchange={handleNotes}>
+                    </lightning-textarea>
+
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <!-- Action Buttons -->
+
+            <div class="buttonSection">
+
+                <lightning-button
+                    label="Approve"
+                    variant="success"
+                    onclick={handleApprove}
+                    class="approveButton">
+                </lightning-button>
+
+                <lightning-button
+                    label="Reject"
+                    variant="destructive"
+                    onclick={handleReject}
+                    class="rejectButton">
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

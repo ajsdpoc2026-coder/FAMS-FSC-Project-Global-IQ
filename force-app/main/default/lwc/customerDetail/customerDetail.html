@@ -1,0 +1,73 @@
+<template>
+    <lightning-card title="Customer Details">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={detail}>
+
+                <p><b>Customer Name</b></p>
+                <p>{detail.customerName}</p>
+
+                <br/>
+
+                <p><b>Email</b></p>
+                <p>{detail.email}</p>
+
+                <br/>
+
+                <p><b>Insurance Type</b></p>
+                <p>{detail.insuranceType}</p>
+
+                <br/>
+
+                <p><b>Coverage</b></p>
+                <lightning-formatted-number
+                    value={detail.coverage}
+                    format-style="currency">
+                </lightning-formatted-number>
+
+                <br/><br/>
+
+                <p><b>Premium Amount</b></p>
+                <lightning-formatted-number
+                    value={detail.premium}
+                    format-style="currency">
+                </lightning-formatted-number>
+
+                <br/><br/>
+
+                <p><b>Commission</b></p>
+                <lightning-formatted-number
+                    value={detail.commission}
+                    format-style="currency">
+                </lightning-formatted-number>
+
+                <br/><br/>
+
+                <p><b>Policy Number</b></p>
+                <p>{detail.policyNumber}</p>
+
+                <br/>
+
+                <p><b>Status</b></p>
+                <p>{detail.status}</p>
+
+                <br/>
+
+                <p><b>Expiry Date</b></p>
+                <lightning-formatted-date-time
+                    value={detail.expiryDate}>
+                </lightning-formatted-date-time>
+
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    {error}
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

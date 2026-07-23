@@ -1,0 +1,340 @@
+<template>
+
+    <div class="dashboard-page">
+
+        <div class="dashboard-shell">
+
+            <!-- Left Panel -->
+
+            <section class="brand-panel">
+
+                <div class="logo-circle">
+                    IQ
+                </div>
+
+                <p class="eyebrow">
+                    ADVISOR ACCESS
+                </p>
+
+                <h1>
+                    Global IQ Insurance Portal
+                </h1>
+
+                <p class="brand-copy">
+                    View your advisor profile, verification status and uploaded documents.
+                </p>
+
+                <div class="logout-wrap">
+
+                    <lightning-button
+                        label="Logout"
+                        variant="neutral"
+                        onclick={logout}>
+                    </lightning-button>
+
+                </div>
+
+            </section>
+
+            <!-- Right Panel -->
+
+            <section class="details-panel">
+
+                <p class="eyebrow dark">
+                    ADVISOR DASHBOARD
+                </p>
+
+                <h2 class="welcome">
+                    Welcome, {advisor.First_Name__c}
+                </h2>
+
+                <p class="helper-text">
+                    Your Financial Advisor profile information is displayed below.
+                </p>
+
+                <!-- Personal Information -->
+
+                <div class="section">
+
+                    <h2 class="section-title">
+                        Personal Information
+                    </h2>
+
+                    <div class="detail-grid">
+
+                        <div class="detail-item">
+                            <span>First Name</span>
+                            <strong>{advisor.First_Name__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Last Name</span>
+                            <strong>{advisor.Last_Name__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Email</span>
+                            <strong>{advisor.Email__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Phone</span>
+                            <strong>{advisor.Phone__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Mobile Phone</span>
+                            <strong>{advisor.Mobile_Phone__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Date of Birth</span>
+                            <strong>{advisor.Date_of_Birth__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Country</span>
+                            <strong>{advisor.Country__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>State</span>
+                            <strong>{advisor.States__c}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- License Details -->
+
+                <div class="section">
+
+                    <h2 class="section-title">
+                        License Details
+                    </h2>
+
+                    <div class="detail-grid">
+
+                        <div class="detail-item">
+                            <span>License Number</span>
+                            <strong>{advisor.License_Number__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Issuing Authority</span>
+                            <strong>{advisor.Issuing_Authority__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>License Verification</span>
+                            <strong>{advisor.License_Verification_Status__c}</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Application Status</span>
+                            <strong>{advisor.Application_Status__c}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Verification -->
+
+                <div class="section">
+
+                    <h2 class="section-title">
+                        Verification Status
+                    </h2>
+
+                    <div class="status-grid">
+
+                        <div class="status-card">
+
+                            <span>
+                                Document Verification
+                            </span>
+
+                            <strong>
+                                {advisor.Document_Verification_Status__c}
+                            </strong>
+
+                        </div>
+
+                        <div class="status-card">
+
+                            <span>
+                                Background Verification
+                            </span>
+
+                            <strong>
+                                {advisor.Background_Verification_Status__c}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Uploaded Documents -->
+
+<div class="section">
+
+    <h2 class="section-title">
+
+        Uploaded Documents
+
+    </h2>
+
+    <template if:true={files.length}>
+
+        <div class="document-list">
+
+            <template for:each={files} for:item="file">
+
+                <div key={file.Id} class="document-card">
+
+                    <div class="document-left">
+
+                        <div class="document-icon">
+
+                            📄
+
+                        </div>
+
+                        <div class="document-info">
+
+                            <div class="document-name">
+
+                                {file.Title}.{file.FileExtension}
+
+                            </div>
+
+                            <div class="document-date">
+
+                                Uploaded :
+                                {file.CreatedDate}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="document-right">
+
+                        <a
+                            href={file.previewUrl}
+                            target="_blank"
+                            class="view-btn">
+
+                            View
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </template>
+
+    <template if:false={files.length}>
+
+        <div class="no-records">
+
+            No uploaded documents found.
+
+        </div>
+
+    </template>
+
+</div>
+
+                <!-- Re-upload -->
+
+<template if:true={allowReUpload}>
+
+    <div class="section">
+
+        <h2 class="section-title">
+
+            Re-upload Documents
+
+        </h2>
+
+        <div class="reupload-box">
+
+            <p class="reupload-title">
+
+                Document Re-upload Required
+
+            </p>
+
+            <p class="reupload-text">
+
+                One or more documents were rejected during verification.
+                Please upload the corrected document and submit it again.
+
+            </p>
+
+            <lightning-input
+
+                type="file"
+
+                label="Choose Document"
+
+                accept=".pdf,.png,.jpg,.jpeg"
+
+                onchange={handleFileUpload}>
+
+            </lightning-input>
+
+            <template if:true={selectedFileName}>
+
+                <div class="selected-file">
+
+                    ✓ Selected File :
+
+                    <strong>
+
+                        {selectedFileName}
+
+                    </strong>
+
+                </div>
+
+            </template>
+
+            <div class="upload-button">
+
+                <lightning-button
+
+                    variant="brand"
+
+                    label="Submit Re-upload"
+
+                    onclick={handleReUpload}>
+
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</template>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</template>

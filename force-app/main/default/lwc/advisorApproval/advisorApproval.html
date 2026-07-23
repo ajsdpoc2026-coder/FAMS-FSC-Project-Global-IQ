@@ -1,0 +1,424 @@
+<template>
+    <lightning-card title="Financial Advisor Approval Dashboard" icon-name="standard:contact">
+
+        <div class="slds-p-around_medium">
+
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_striped">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                        <th>Mobile</th>
+                        <th>Documents</th>
+                        <th>View Record</th>
+                        <th>Approve</th>
+                        <th>Reject</th>
+                        <th>Re-Upload</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <template if:true={advisorList.length}>
+
+                        <template for:each={advisorList} for:item="advisor">
+
+                            <tr key={advisor.Id}>
+
+                                <td>
+                                    {advisor.First_Name__c}
+                                    {advisor.Last_Name__c}
+                                </td>
+
+                                <td>{advisor.Email__c}</td>
+
+                                <td>{advisor.Start_Date__c}</td>
+
+                                <td>
+                                    <lightning-badge
+                                        label={advisor.Application_Status__c}>
+                                    </lightning-badge>
+                                </td>
+
+                                <td>{advisor.Mobile_Phone__c}</td>
+
+                                <!-- View Document -->
+                                <td>
+                                    <lightning-button
+                                        label="View"
+                                        icon-name="doctype:attachment"
+                                        variant="neutral"
+                                        data-id={advisor.Id}
+                                        onclick={viewDocument}>
+                                    </lightning-button>
+                                </td>
+
+                                <!-- View Record -->
+                                <td>
+                                    <lightning-button
+                                        label="View"
+                                        icon-name="utility:preview"
+                                        variant="brand-outline"
+                                        data-id={advisor.Id}
+                                        onclick={viewRecord}>
+                                    </lightning-button>
+                                </td>
+
+                                <!-- Approve -->
+                                <td>
+                                    <lightning-button
+                                        label="Approve"
+                                        icon-name="utility:check"
+                                        variant="success"
+                                        data-id={advisor.Id}
+                                        onclick={openApproveModal}>
+                                    </lightning-button>
+                                </td>
+
+                                <!-- Reject -->
+                                <td>
+                                    <lightning-button
+                                        label="Reject"
+                                        variant="destructive"
+                                        icon-name="utility:close"
+                                        data-id={advisor.Id}
+                                        onclick={openRejectModal}>
+                                    </lightning-button>
+                                </td>
+                                <td>
+                                    <lightning-button
+                                        label="Re-Upload"
+                                        variant="brand"
+                                        icon-name="utility:upload"
+                                        data-id={advisor.Id}
+                                        onclick={openReUploadModal}>
+                                    </lightning-button>
+                                </td>
+
+                            </tr>
+
+                        </template>
+
+                    </template>
+
+                    <template if:false={advisorList.length}>
+                        <tr>
+                            <td colspan="9" class="slds-text-align_center slds-text-color_weak">
+                                No Pending Advisor Applications Found.
+                            </td>
+                        </tr>
+                    </template>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </lightning-card>
+
+    <!-- Reject Popup -->
+    <template if:true={showRejectModal}>
+
+        <section
+            role="dialog"
+            tabindex="-1"
+            class="slds-modal slds-fade-in-open">
+
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">
+                        Reject Applicant
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <lightning-textarea
+                        label="Rejection Reason"
+                        value={rejectionReason}
+                        onchange={handleReasonChange}>
+                    </lightning-textarea>
+
+                </div>
+
+                <footer class="slds-modal__footer">
+
+                    <lightning-button
+                        label="Cancel"
+                        onclick={closeRejectModal}>
+                    </lightning-button>
+
+                    <lightning-button
+                        class="slds-m-left_small"
+                        label="Confirm"
+                        variant="destructive"
+                        onclick={confirmReject}>
+                    </lightning-button>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+
+    </template>
+    <!-- ================= Re-Upload Popup ================= -->
+
+<template if:true={showReUploadModal}>
+
+    <section
+        role="dialog"
+        tabindex="-1"
+        class="slds-modal slds-fade-in-open">
+
+        <div class="slds-modal__container">
+
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">
+                    Re-Upload Request
+                </h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <lightning-textarea
+                    label="Reason for Re-Upload"
+                    value={reUploadReason}
+                    onchange={handleReUploadReason}>
+                </lightning-textarea>
+
+            </div>
+
+            <footer class="slds-modal__footer">
+
+                <lightning-button
+                    label="Cancel"
+                    onclick={closeReUploadModal}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Send Request"
+                    variant="brand"
+                    class="slds-m-left_small"
+                    onclick={confirmReUpload}>
+                </lightning-button>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+<!-- ================= Approve Popup ================= -->
+
+<template if:true={showApproveModal}>
+
+    <section
+        role="dialog"
+        tabindex="-1"
+        class="slds-modal slds-fade-in-open">
+
+        <div class="slds-modal__container">
+
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">
+                    Approve Applicant
+                </h2>
+            </header>
+
+            <div class="slds-modal__content slds-p-around_medium">
+
+                <p class="slds-m-bottom_medium">
+                    Are you sure you want to approve this applicant?
+                </p>
+
+                <lightning-textarea
+                    label="Approval Comment"
+                    placeholder="Enter approval comment..."
+                    value={approvalComment}
+                    onchange={handleApprovalComment}>
+                </lightning-textarea>
+
+            </div>
+
+            <footer class="slds-modal__footer">
+
+                <lightning-button
+                    label="Cancel"
+                    onclick={closeApproveModal}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Approve"
+                    variant="success"
+                    class="slds-m-left_small"
+                    onclick={handleApprove}>
+                </lightning-button>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+    <!-- View Record Popup -->
+<!-- ================= View Record Popup ================= -->
+
+<template if:true={showRecordModal}>
+
+    <section
+        role="dialog"
+        tabindex="-1"
+        class="slds-modal slds-fade-in-open">
+
+        <div class="slds-modal__container">
+
+            <!-- Header -->
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_large">
+                    Financial Advisor Details
+                </h2>
+            </header>
+
+            <!-- Body -->
+            <div class="slds-modal__content slds-p-around_large">
+
+                <!-- Personal Information -->
+                <h3 class="slds-text-heading_small slds-m-bottom_medium">
+                    Personal Information
+                </h3>
+
+                <div class="slds-grid slds-wrap">
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Application Number</strong><br/>
+                        {selectedAdvisor.Application_Number__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>First Name</strong><br/>
+                        {selectedAdvisor.First_Name__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Last Name</strong><br/>
+                        {selectedAdvisor.Last_Name__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Email</strong><br/>
+                        {selectedAdvisor.Email__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Mobile Phone</strong><br/>
+                        {selectedAdvisor.Mobile_Phone__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Date of Birth</strong><br/>
+                        {selectedAdvisor.Date_of_Birth__c}
+                    </div>
+
+                </div>
+
+                <hr class="slds-m-vertical_medium"/>
+
+                <!-- License Information -->
+                <h3 class="slds-text-heading_small slds-m-bottom_medium">
+                    License Information
+                </h3>
+
+                <div class="slds-grid slds-wrap">
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>License Number</strong><br/>
+                        {selectedAdvisor.License_Number__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>License Type</strong><br/>
+                        {selectedAdvisor.License_Type__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Issuing Authority</strong><br/>
+                        {selectedAdvisor.Issuing_Authority__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Issue Date</strong><br/>
+                        {selectedAdvisor.Issue_Date__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Expiration Date</strong><br/>
+                        {selectedAdvisor.Expiration_Date__c}
+                    </div>
+
+                </div>
+
+                <hr class="slds-m-vertical_medium"/>
+
+                <!-- Verification -->
+                <h3 class="slds-text-heading_small slds-m-bottom_medium">
+                    Verification Details
+                </h3>
+
+                <div class="slds-grid slds-wrap">
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Years of Experience</strong><br/>
+                        {selectedAdvisor.Years_of_Experience__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Application Status</strong><br/>
+                        {selectedAdvisor.Application_Status__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Document Verification Status</strong><br/>
+                        {selectedAdvisor.Document_Verification_Status__c}
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <strong>Background Verification Status</strong><br/>
+                        {selectedAdvisor.Background_Verification_Status__c}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="slds-modal__footer">
+
+                <lightning-button
+                    label="Close"
+                    onclick={closeRecordModal}>
+                </lightning-button>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+
+</template>
+</template>

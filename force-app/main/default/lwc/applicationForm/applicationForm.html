@@ -1,0 +1,380 @@
+<template>
+
+    <lightning-card title="Customer Insurance Application">
+
+        <div class="slds-p-around_large">
+
+            <!-- ================= Applicant Information ================= -->
+
+            <div class="section">
+
+            <h2 class="section-title">Applicant Information</h2>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="First Name"
+                        data-field="First_Name__c"
+                        value={customer.First_Name__c}
+                        onchange={handleChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="Last Name"
+                        data-field="Last_Name__c"
+                        value={customer.Last_Name__c}
+                        onchange={handleChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="date"
+                        label="Date of Birth"
+                        data-field="Date_of_Birth__c"
+                        value={customer.Date_of_Birth__c}
+                        onchange={handleChange}
+                        max={today}
+                        message-when-range-overflow="Date of Birth cannot be a future date."
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Gender"
+                        data-field="Gender__c"
+                        value={customer.Gender__c}
+                        options={genderOptions}
+                        onchange={handleChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="email"
+                        label="Email"
+                        data-field="Email__c"
+                        value={customer.Email__c}
+                        onchange={handleChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="tel"
+                        label="Mobile Phone"
+                        data-field="Mobile_Phone__c"
+                        value={customer.Mobile_Phone__c}
+                        onchange={handleChange}
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        message-when-pattern-mismatch="Phone number must be exactly 10 digits."
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="SSN Number"
+                        data-field="SSN_Number__c"
+                        value={customer.SSN_Number__c}
+                        onchange={handleChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Marital Status"
+                        data-field="Marital_Status__c"
+                        value={customer.Marital_Status__c}
+                        options={maritalOptions}
+                        onchange={handleChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+            </div>
+
+            </div>
+
+            <!-- ================= Address ================= -->
+
+            <div class="section">
+
+            <h2 class="section-title">Residential Address</h2>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-textarea
+                        label="Street"
+                        data-field="Street__c"
+                        value={customer.Street__c}
+                        onchange={handleChange}>
+                    </lightning-textarea>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox
+                        label="Country"
+                        data-field="Country__c"
+                        value={customer.Country__c}
+                        options={countryOptions}
+                        onchange={handleChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input
+                        label="City"
+                        data-field="City__c"
+                        value={customer.City__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox
+                        label="State"
+                        data-field="State__c"
+                        value={customer.State__c}
+                        options={stateOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-input
+                        label="ZIP Code"
+                        data-field="ZIP_Code__c"
+                        value={customer.ZIP_Code__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            </div>
+
+            <!-- ================= Identity ================= -->
+
+            <div class="section">
+
+            <h2 class="section-title">Identity Verification</h2>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Government ID Type"
+                        data-field="Government_ID_Type__c"
+                        value={customer.Government_ID_Type__c}
+                        options={governmentOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="Government ID Number"
+                        data-field="Government_ID_Number__c"
+                        value={customer.Government_ID_Number__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            </div>
+
+            <!-- ================= Employment ================= -->
+
+            <div class="section">
+
+            <h2 class="section-title">Employment &amp; Financial Details</h2>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Employment Status"
+                        data-field="Employment_Status__c"
+                        value={customer.Employment_Status__c}
+                        options={employmentOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        label="Occupation"
+                        data-field="Occupation__c"
+                        value={customer.Occupation__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="number"
+                        label="Annual Income"
+                        data-field="Annual_Income__c"
+                        value={customer.Annual_Income__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Existing Insurance"
+                        data-field="Existing_Insurance__c"
+                        value={customer.Existing_Insurance__c}
+                        options={existingInsuranceOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+            </div>
+
+            </div>
+
+            <!-- ================= Insurance ================= -->
+
+            <div class="section">
+
+            <h2 class="section-title">Insurance Details</h2>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Insurance Type"
+                        data-field="Insurance_Type__c"
+                        value={customer.Insurance_Type__c}
+                        options={insuranceOptions}
+                        onchange={handleChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+
+                    <lightning-combobox
+                        label="Financial Advisor"
+                        placeholder="Select Financial Advisor"
+                        value={selectedAdvisorId}
+                        options={advisorOptions}
+                        onchange={handleAdvisor}
+                        required>
+                    </lightning-combobox>
+
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="number"
+                        label="Coverage Amount"
+                        data-field="Coverage_Amount__c"
+                        value={customer.Coverage_Amount__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-combobox
+                        label="Policy Term"
+                        data-field="Policy_Term__c"
+                        value={customer.Policy_Term__c}
+                        options={policyOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input
+                        type="date"
+                        label="Preferred Start Date"
+                        data-field="Preferred_Start_Date__c"
+                        value={customer.Preferred_Start_Date__c}
+                        onchange={handleChange}
+                        min={today}
+                        message-when-range-underflow="Preferred Start Date cannot be in the past.">
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            </div>
+
+            <!-- ================= Beneficiary ================= -->
+
+            <div class="section">
+
+            <h2 class="section-title">Beneficiary</h2>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input
+                        label="Beneficiary Name"
+                        data-field="Beneficiary_Name__c"
+                        value={customer.Beneficiary_Name__c}
+                        onchange={handleChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-combobox
+                        label="Relationship"
+                        data-field="Beneficiary_Relationship__c"
+                        value={customer.Beneficiary_Relationship__c}
+                        options={relationshipOptions}
+                        onchange={handleChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input
+                        type="tel"
+                        label="Beneficiary Phone"
+                        data-field="Beneficiary_Phone__c"
+                        value={customer.Beneficiary_Phone__c}
+                        onchange={handleChange}
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        message-when-pattern-mismatch="Phone number must be exactly 10 digits.">
+                    </lightning-input>
+                </div>
+
+            </div>
+
+            </div>
+
+            <!-- ================= Buttons ================= -->
+
+            <div class="slds-align_absolute-center slds-m-top_large">
+
+                <lightning-button
+                    label="Submit Application"
+                    variant="brand"
+                    onclick={submitApplication}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+</template>

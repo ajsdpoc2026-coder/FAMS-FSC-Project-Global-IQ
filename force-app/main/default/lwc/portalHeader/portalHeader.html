@@ -1,0 +1,52 @@
+<template>
+
+    <div class="header">
+
+        <!-- Logo -->
+        <div class="logo">
+            <img src={logo} alt="Global IQ Insurance Logo" />
+        </div>
+
+        <!-- Company -->
+        <div class="company">
+            <h1>GLOBAL IQ INSURANCE</h1>
+            <p>Protecting Your Future Today</p>
+        </div>
+
+        <!-- Profile -->
+        <div class="profile">
+
+            <lightning-button-icon
+                icon-name="utility:user"
+                alternative-text="Profile"
+                variant="bare"
+                onclick={toggleMenu}>
+            </lightning-button-icon>
+
+            <template if:true={showMenu}>
+
+                <div class="dropdown">
+
+                    <div class="username">
+                        {userName}
+                    </div>
+
+                    <div class="role">
+                        Financial Adviser
+                    </div>
+
+                    <hr/>
+
+                    <div class="logout" onclick={logout}>
+                        Logout
+                    </div>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </div>
+
+</template>

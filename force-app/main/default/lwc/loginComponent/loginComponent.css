@@ -1,0 +1,228 @@
+.login-section {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    background:
+        linear-gradient(135deg, #f5f8fb 0%, #e9f1f8 100%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 940px;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 18px 42px rgba(0, 31, 63, 0.28);
+}
+
+.login-brand {
+    padding: 52px 48px;
+    color: #ffffff;
+    background:
+        linear-gradient(160deg, rgba(7, 48, 84, 0.96), rgba(15, 84, 142, 0.98));
+}
+
+.brand-mark {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #d7ebff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.eyebrow.dark {
+    color: #0d4f86;
+}
+
+.login-brand h1 {
+    margin: 0;
+    max-width: 360px;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.brand-text {
+    margin: 18px 0 30px;
+    max-width: 360px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.login-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 470px;
+    padding: 52px 54px;
+    background: #ffffff;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading h2 {
+    margin: 0 0 8px;
+    color: #073054;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.form-heading p {
+    margin: 0;
+    color: #51606f;
+    font-size: 13px;
+}
+
+.button-section {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.resend-link {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.resend-link a {
+    color: #0d4f86;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.resend-link a:hover {
+    text-decoration: underline;
+}
+
+.loader {
+    display: flex;
+    justify-content: center;
+    margin-top: 22px;
+}
+
+/* Toast */
+.custom-toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    min-width: 320px;
+    max-width: 420px;
+    border-radius: 6px;
+    color: #ffffff;
+    z-index: 9999;
+    animation: slideIn 0.25s ease;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.custom-toast.success {
+    background: #247a3d;
+}
+
+.custom-toast.error {
+    background: #b42318;
+}
+
+.toast-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.close-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 21px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    .login-section {
+        min-height: auto;
+        padding: 32px 16px;
+    }
+
+    .login-card {
+        max-width: 460px;
+        grid-template-columns: 1fr;
+    }
+
+    .login-brand {
+        padding: 36px 28px;
+    }
+
+    .login-brand h1 {
+        font-size: 25px;
+    }
+
+    .login-form {
+        min-height: auto;
+        padding: 36px 28px;
+    }
+
+    .button-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .custom-toast {
+        left: 16px;
+        right: 16px;
+        top: 16px;
+        min-width: auto;
+        max-width: none;
+    }
+}

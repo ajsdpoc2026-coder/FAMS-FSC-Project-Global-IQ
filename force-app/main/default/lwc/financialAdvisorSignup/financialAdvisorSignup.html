@@ -1,0 +1,143 @@
+<template>
+    <div class="signup-page">
+        <div class="auth-shell">
+            <section class="brand-panel">
+                <div class="logo-circle">IQ</div>
+
+                <p class="eyebrow">ADVISOR ACCESS</p>
+                <h1>Global IQ Insurance Portal</h1>
+                <p class="brand-copy">
+                    Secure registration for financial advisors to manage clients,
+                    policies, portfolios, and service requests.
+                </p>
+            </section>
+
+            <section class="form-panel">
+                <p class="eyebrow dark">CREATE ACCOUNT</p>
+                <h2>Advisor Registration</h2>
+                <p class="helper-text">
+                    Complete your details to request financial advisor access.
+                </p>
+
+                <h3 class="sectionHeading">Personal Information</h3>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="First Name" name="firstName" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Last Name" name="lastName" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="email" label="Email" name="email" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="tel" label="Phone" name="phone" onchange={handleChange}></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="tel"
+                            label="Mobile Phone"
+                            name="mobilePhone"
+                            value={advisor.Mobile_Phone__c}
+                            pattern="[0-9]{10,15}"
+                            maxlength="15"
+                            message-when-pattern-mismatch="Mobile Phone must contain only numbers and be 10 to 15 digits long."
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input
+                            type="date"
+                            label="Date of Birth"
+                            name="dob"
+                            value={advisor.Date_of_Birth__c}
+                            max={maxDob}
+                            message-when-range-overflow="Advisor must be at least 18 years old and Date of Birth cannot be a future date."
+                            onchange={handleChange}
+                            required>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="SSN Number" name="ssn" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="number" label="Years of Experience" name="experience" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="Zip Code" name="zipCode" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Country" name="country" value={advisor.Country__c} placeholder="Select Country" options={countryOptions} onchange={handleChange} required></lightning-combobox>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="State" name="state" value={advisor.States__c} placeholder="Select State" options={locationOptions} onchange={handleChange} required></lightning-combobox>
+                    </div>
+                </div>
+
+                <h3 class="sectionHeading">License Details</h3>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input label="License Number" name="licenseNumber" onchange={handleChange} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox label="Issuing Authority" name="issuingAuthority" value={advisor.Issuing_Authority__c} placeholder="Select Issuing Authority" options={issuingAuthorityOptions} onchange={handleChange} required></lightning-combobox>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 upload-row">
+                        <label class="upload-label">Upload License Document</label>
+                        <input type="file" accept=".pdf,.png,.jpg,.jpeg" onchange={handleLicenseUpload} />
+
+                        <template if:true={licenseFileName}>
+                            <p class="file-name">{licenseFileName}</p>
+                        </template>
+                    </div>
+                </div>
+
+                <h3 class="sectionHeading">Identity Proof</h3>
+
+                <div class="upload-row">
+                    <label class="upload-label">Upload Identity Proof</label>
+                    <input type="file" accept=".pdf,.png,.jpg,.jpeg" onchange={handleIdentityUpload} />
+
+                    <template if:true={identityFileName}>
+                        <p class="file-name">{identityFileName}</p>
+                    </template>
+                </div>
+
+                <h3 class="sectionHeading">Login Credentials</h3>
+
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="password" label="Password" value={password} onchange={handlePassword} required></lightning-input>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="password" label="Confirm Password" value={confirmPassword} onchange={handleConfirmPassword} required></lightning-input>
+                    </div>
+                </div>
+
+                <div class="terms-row">
+                    <lightning-input type="checkbox" label="I agree to the Terms and Conditions" checked={agree} onchange={handleAgree} required></lightning-input>
+                </div>
+
+                <div class="button-row">
+                    <lightning-button variant="brand" label="Register" onclick={registerAdvisor}></lightning-button>
+                </div>
+            </section>
+        </div>
+    </div>
+</template>

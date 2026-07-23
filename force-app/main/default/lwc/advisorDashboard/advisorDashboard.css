@@ -1,0 +1,76 @@
+.dashboard-container {
+    padding: 20px;
+    background: #f4f6f9;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #16325c;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.section {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #d8dde6;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.section h3 {
+    color: #0176d3;
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #d8dde6;
+    padding-bottom: 8px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 600;
+    color: #444;
+}
+
+.value {
+    color: #16325c;
+    font-weight: 500;
+}
+
+.status {
+    color: #0176d3;
+    font-weight: bold;
+}
+
+.remarks {
+    background: #f8f9fb;
+    padding: 15px;
+    border-radius: 6px;
+    color: #333;
+}
+
+.reject {
+    border-left: 5px solid #c23934;
+}
+
+.noData {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-size: 18px;
+}

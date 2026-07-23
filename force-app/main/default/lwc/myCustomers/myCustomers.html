@@ -1,0 +1,60 @@
+<template>
+    <lightning-card title="My Customers" icon-name="standard:account">
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th class="slds-text-align_right">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <template if:true={hasCustomers}>
+
+                    <template for:each={customers} for:item="cust">
+
+                        <tr key={cust.accountId}>
+
+                            <td>{cust.customerName}</td>
+
+                            <td class="slds-text-align_right">
+
+                                <lightning-button
+                                    variant="brand"
+                                    label="View"
+                                    data-id={cust.accountId}
+                                    onclick={handleView}>
+                                </lightning-button>
+
+                            </td>
+
+                        </tr>
+
+                    </template>
+
+                </template>
+
+            </tbody>
+
+        </table>
+
+        <template if:true={showEmpty}>
+            <div class="slds-p-around_medium">
+                No Customers Found
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-p-around_medium slds-text-color_error">
+                {error}
+            </div>
+        </template>
+
+    </lightning-card>
+</template>
